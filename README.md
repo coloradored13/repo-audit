@@ -95,6 +95,18 @@ Workflow({ scriptPath: ".../meta-audit.js", args: {
 
 Use it to establish trust in an audit (it execution-confirmed this engine's flagship findings) — but note its recall pass is only as good as its dedup against the original findings.
 
+## Running the tests
+
+Needs Node 22 or later. From the repository root:
+
+```
+node --test "test/**/*.test.mjs"
+```
+
+Keep the quotes: Node expands the pattern itself. CI runs the same command on every push and pull request ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+The tests today check the CI configuration and this section only. They do not run `repo-audit.js` or `meta-audit.js`.
+
 ## License
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE).
